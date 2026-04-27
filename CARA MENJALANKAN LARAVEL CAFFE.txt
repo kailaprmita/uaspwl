@@ -1,0 +1,66 @@
+=================================================
+|	Cara menjalankan CAFFE SENJA		|
+=================================================
+
+1. run xampp atau laragon dan masuk ke database
+2. buat database dengan nama sesuai di .env
+	DB_CONNECTION=mysql
+	DB_HOST=127.0.0.1
+	DB_PORT=3306
+	DB_DATABASE=caffe_senja <---- bagian ini sesuaikan dengan nama di database
+	DB_USERNAME=root
+	DB_PASSWORD=
+
+3. lanjut buka terminal dan jalankan "php artisan migrate --seed", jika tidak bisa "php artisan migrate:fresh --seed"
+4. kemudian jalankan  "php artisan serve"
+5. masuk ke halaman website Caffe Senja
+
+
+----------------------------------
+| KETERANGAN ROLE ADMIN dan USER |
+----------------------------------
+=== Sebagai ADMIN ===
+	Email	: adminsenja@gmail.com 
+	Password: adminsenja123
+
+Bisa apa saja
+	1. Melakukan CRUD (Membuat nama menu, Harga, Deskripsi serta memberi Gambar)
+	2. Melihat Orderan (Pesanan) dari User dan melakukan konfirmasi
+	3. Melihat Saran yang masuk apa saja
+	4. Melihat Total setiap User, Pesanan, Menu dan Saran yang masuk di Website
+
+
+=== Sebagi USER ===
+	Email	: guest@gmail.com 
+	Password: guest123
+
+Bisa apa saja
+	1. Melakukan pesanan di menu dan akan masuk ke keranjang
+	2. Melihat keranjang jika tidak sesuai bisa di hapus dan memberi keterangan, kemudian di lakukan order (Konfirmasi Pesanan)
+	3. Melihat Pesanan yang di order user dalam status (pending), dan terdapat riwayat pesanan yang sudah di konfirmasi oleh user dalam status (selesai)
+	4. Memberi saran atau kritik di form contact
+
+
+-----------------------------------
+| KETERANGAN SEEDER DAN MIGRATION |
+-----------------------------------
+
+SEEDER Berisi Data 
+- ADMIN dan USER 	=> - ADMIN : Email: adminsenja@gmail.com | Password: adminsenja123 
+			   - USER : Email: guest@gmail.com | Password: guest123
+
+- MENU Caffe Senja	=> - nama_menu: Kopi Senja, harga: 15000, deskripsi: Kopi susu gula aren 
+			   - nama_menu: Americano, harga: 12000, deskripsi: Kopi hitam murni
+
+
+MIGRATION Besisi Tabel
+1. Tabel Users  : Berisi User (Pengguna) dan 1 Admin Caffe Senja
+2. Tabel Sarans : Berisi kumpulan saran atau kritik dari user 
+3. Tabel Menus	: Besiri menu minuman atau makanan untuk user memesan
+4. Tabel Orders	: berisi Pesanan user setelah memilih menu dan berstatus pending untuk menunggu konfirm dari admin dan selesai jika di konfirm
+
+
+
+
+
+
